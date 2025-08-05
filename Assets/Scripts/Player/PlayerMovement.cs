@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private string horizontalInputAxis = "Horizontal";
+    [SerializeField] private string verticalInputAxis = "Vertical";
     [SerializeField] private float movementSpeed = 6f;
     [SerializeField] private float rotationSpeed = 10;
     private Vector3 movementDirection;
@@ -14,8 +16,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float horizontalInput = Input.GetAxis("Horizontal");
-        float verticalInput = Input.GetAxis("Vertical");
+        float horizontalInput = Input.GetAxis(horizontalInputAxis);
+        float verticalInput = Input.GetAxis(verticalInputAxis);
         Move(horizontalInput, verticalInput);
         Turning();
     }
