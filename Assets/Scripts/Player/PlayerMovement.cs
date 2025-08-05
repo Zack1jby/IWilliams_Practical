@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private string verticalInputAxis = "Vertical";
     [SerializeField] private float movementSpeed = 6f;
     [SerializeField] private float rotationSpeed = 10;
-    private Vector3 movementDirection;
+    private Vector3 direction;
     private Rigidbody rigidBody;
 
     private void Awake()
@@ -24,8 +24,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move(float horizontal, float vertical)
     {
-        movementDirection.Set(horizontal, 0, vertical);
-        Vector3 movement = movementDirection.normalized * movementSpeed * Time.deltaTime;
+        direction.Set(horizontal, 0, vertical);
+        Vector3 movement = direction.normalized * movementSpeed * Time.deltaTime;
         rigidBody.MovePosition(transform.position + movement);
     }
 
