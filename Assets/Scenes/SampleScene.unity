@@ -132,12 +132,16 @@ PrefabInstance:
       value: CubeEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 4158296307999869137, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4158296307999869137, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 9126785271614237831, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.7126517
+      value: -18.2
       objectReference: {fileID: 0}
     - target: {fileID: 9126785271614237831, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -145,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9126785271614237831, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.3220973
+      value: 3.9
       objectReference: {fileID: 0}
     - target: {fileID: 9126785271614237831, guid: f2dd6b501bd7f65449dd259bd97722d6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -463,7 +467,7 @@ Transform:
   m_GameObject: {fileID: 373164007}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.59, y: 0, z: 14.79}
+  m_LocalPosition: {x: -0.1, y: 0, z: 15.3}
   m_LocalScale: {x: 2, y: 0.1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -628,6 +632,7 @@ MonoBehaviour:
   - {fileID: 1251436600}
   - {fileID: 1566517150}
   - {fileID: 373164008}
+  enemyPrefab: {fileID: 2109833844}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,7 +1082,7 @@ Transform:
   m_GameObject: {fileID: 853076065}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.28, y: 0, z: 15.68}
+  m_LocalPosition: {x: 0, y: 0, z: 9.93}
   m_LocalScale: {x: 2, y: 0.1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1094,6 +1099,10 @@ PrefabInstance:
     - target: {fileID: 847394968409285402, guid: 36afa4635456aa146badfee0ba5939ad, type: 3}
       propertyPath: m_Name
       value: CapsuleEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 847394968409285402, guid: 36afa4635456aa146badfee0ba5939ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1653820982447072958, guid: 36afa4635456aa146badfee0ba5939ad, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1338,7 +1347,7 @@ Transform:
   m_GameObject: {fileID: 1251436599}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15.97, y: 0, z: -12.97}
+  m_LocalPosition: {x: -4.2, y: 0, z: 9.5}
   m_LocalScale: {x: 2, y: 0.1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1685,7 +1694,7 @@ Transform:
   m_GameObject: {fileID: 1566517149}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.7, y: 0, z: -16.6}
+  m_LocalPosition: {x: 3.6, y: 0, z: 9.4}
   m_LocalScale: {x: 2, y: 0.1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2253,6 +2262,10 @@ PrefabInstance:
     - target: {fileID: 5050894871013468490, guid: 289305f60193485448c5ddda186fc030, type: 3}
       propertyPath: m_Name
       value: SphereEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050894871013468490, guid: 289305f60193485448c5ddda186fc030, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6694078892070412981, guid: 289305f60193485448c5ddda186fc030, type: 3}
       propertyPath: m_LocalPosition.x
