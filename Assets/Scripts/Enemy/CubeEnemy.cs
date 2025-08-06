@@ -1,12 +1,10 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class CubeEnemy : Enemy
 {
-    /*protected override void Initialize()
+    protected override void OnCollisionEnter(Collision collision)
     {
-        maxHealth = 20;
-        attackDamage = 20;
-        movementSpeed = 20;
-        scoreValue = 20;
-    }*/
+        base.OnCollisionEnter(collision);
+    }
 }

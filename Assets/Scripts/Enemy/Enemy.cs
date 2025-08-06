@@ -4,7 +4,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public abstract class Enemy : MonoBehaviour
 {
-    [SerializeField] protected GameObject player;
+    protected GameObject player;
     protected NavMeshAgent navAgent;
 
     [SerializeField] protected int maxHealth = 20;
@@ -13,25 +13,45 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected int movementSpeed = 20;
     [SerializeField] protected int scoreValue = 20;
 
-    private void Awake()
+    protected void Awake()
     {
+        player = GameObject.Find("Player");
         navAgent = GetComponent<NavMeshAgent>();
         navAgent.speed = movementSpeed;
         currentHealth = maxHealth;
     }
 
-    private void Update()
+    protected void Update()
     {
-        navAgent.SetDestination(player.transform.position);
+        if (IsDead())
+        {
+            navAgent.enabled = false;
+            ScoreManager.Instance.UpdateScore(scoreValue);
+            Destroy(gameObject);
+        }
+        else 
+        {
+            navAgent.SetDestination(player.transform.position);
+        }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    protected virtual void OnCollisionEnter(Collision collision)
     {
-        
+        PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
+        if(playerHealth != null)
+        {
+            playerHealth.TakeDamage(attackDamage);
+            Destroy(gameObject);
+        }
     }
 
     public void TakeDamage(int damageTaken)
     {
         currentHealth = Mathf.Clamp(currentHealth - damageTaken, 0, maxHealth);
+    }
+
+    protected bool IsDead()
+    {
+        return currentHealth <= 0;
     }
 }

@@ -4,6 +4,7 @@ using System.Collections;
 public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private float gunRange = 100f;
+    [SerializeField] private int gunDamage = 20;
 
     private Ray shootRay;
     private RaycastHit shootHit;
@@ -41,6 +42,11 @@ public class PlayerShooting : MonoBehaviour
 
         if (Physics.Raycast(shootRay, out shootHit, gunRange, shootableMask))
         {
+            Enemy enemy = shootHit.collider.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(gunDamage);
+            }
             gunLine.SetPosition(1, shootHit.point);
         }
         else
