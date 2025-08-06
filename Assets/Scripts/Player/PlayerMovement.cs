@@ -4,14 +4,14 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private string horizontalInputAxis = "Horizontal";
     [SerializeField] private string verticalInputAxis = "Vertical";
+    [SerializeField] private string mouseInputAxis = "Mouse X";
     [SerializeField] private float movementSpeed = 6f;
-    [SerializeField] private float rotationSpeed = 10;
+    [SerializeField] private float rotationSpeed = 180f;
     private Vector3 direction;
-    private Rigidbody rigidBody;
 
     private void Awake()
     {
-        rigidBody = GetComponent<Rigidbody>();
+        
     }
 
     private void FixedUpdate()
@@ -26,14 +26,13 @@ public class PlayerMovement : MonoBehaviour
     {
         direction.Set(horizontal, 0, vertical);
         Vector3 movement = direction.normalized * movementSpeed * Time.deltaTime;
-        rigidBody.MovePosition(transform.position + movement);
+        transform.Translate(movement);
     }
 
     private void Turning()
     {
-        float mouseHorizontal = Input.mousePosition.x;
+        float mouseHorizontal = Input.GetAxis(mouseInputAxis);
         float rotation = mouseHorizontal * rotationSpeed * Time.deltaTime;
-        Quaternion newRotation = Quaternion.AngleAxis(rotation, Vector3.up);
-        rigidBody.MoveRotation(newRotation);
+        transform.Rotate(Vector3.up, rotation);
     }
 }
